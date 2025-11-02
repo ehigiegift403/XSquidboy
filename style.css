@@ -1,0 +1,364 @@
+/* style.css */
+
+/* --- Variables & Global Reset --- */
+:root {
+    --color-dark: #0A0A1F;        /* Deep, dark background */
+    --color-accent: #00FFFF;      /* Neon Cyan/Aqua for primary glow */
+    --color-secondary: #FF00FF;   /* Neon Magenta/Purple for secondary glow */
+    --color-text: #E0FFFF;        /* Light text for contrast */
+    --color-subtle: #8A8AFF;      /* Subdued purple/blue for detail */
+    --font-heading: 'Space Mono', monospace;
+    --font-body: 'Rajdhani', sans-serif;
+}
+
+/* Fallback fonts for production */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600&family=Space+Mono:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-dark);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent horizontal scroll from gradients */
+}
+
+/* --- Typography & Headings --- */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5); /* Subtle glow */
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+a:hover {
+    color: var(--color-secondary);
+    text-shadow: 0 0 8px var(--color-secondary);
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border: 2px solid var(--color-accent);
+    background: transparent;
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background 0.4s, color 0.4s, box-shadow 0.4s;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.btn:hover {
+    background: var(--color-accent);
+    color: var(--color-dark);
+    box-shadow: 0 0 20px var(--color-accent);
+}
+
+/* --- Layout Containers --- */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+section {
+    padding: 4rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- Header & Navigation (Navbar) --- */
+.header {
+    background-color: rgba(10, 10, 31, 0.95); /* Slightly transparent dark */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 255, 255, 0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    width: 90%;
+    margin: 0 auto;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--color-secondary);
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+}
+
+.nav-list li {
+    margin-left: 2rem;
+}
+
+.nav-list a {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    font-size: 1rem;
+    padding: 0.5rem 0;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav-list a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-secondary));
+    transition: width 0.3s ease-out;
+}
+
+.nav-list a:hover::after,
+.nav-list a.active::after {
+    width: 100%;
+}
+
+/* --- Hamburger Menu (Mobile) --- */
+.hamburger {
+    display: none; /* Hidden by default on desktop */
+    cursor: pointer;
+    padding: 10px;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--color-accent);
+    transition: all 0.3s ease-in-out;
+    border-radius: 5px;
+    box-shadow: 0 0 5px var(--color-accent);
+}
+
+/* Menu open state transformations */
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* --- Hero Section Specific --- */
+.hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding-top: 5rem;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+}
+
+.hero-content .subtitle {
+    font-size: 1.5rem;
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    margin-bottom: 2rem;
+}
+
+/* --- Content Modules (Cards/Articles) --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: linear-gradient(145deg, rgba(17, 17, 51, 0.8), rgba(25, 25, 76, 0.8));
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--color-subtle);
+    box-shadow: 0 5px 20px rgba(0, 255, 255, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 0, 255, 0.3);
+}
+
+.card h3 {
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.card-meta {
+    font-size: 0.9rem;
+    color: var(--color-subtle);
+    margin-top: 0.5rem;
+}
+
+/* --- Image Placeholders (The three spaces for pictures) --- */
+.image-placeholder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+    text-align: center;
+}
+
+.img-space {
+    height: 250px;
+    background: linear-gradient(45deg, var(--color-dark) 0%, rgba(0, 255, 255, 0.1) 50%, var(--color-dark) 100%);
+    border: 2px dashed var(--color-subtle);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--color-subtle);
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--color-dark);
+    border-top: 1px solid rgba(0, 255, 255, 0.1);
+    text-align: center;
+    padding: 2rem 0;
+    font-size: 0.9rem;
+}
+
+.footer p {
+    margin: 0.5rem 0;
+    color: var(--color-subtle);
+}
+
+.footer-nav a {
+    margin: 0 10px;
+}
+
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    /* Navbar Collapse */
+    .nav-list {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px; /* Adjust based on header height */
+        left: 0;
+        background-color: rgba(10, 10, 31, 0.98);
+        padding: 1rem 0;
+        border-top: 1px solid var(--color-subtle);
+        box-shadow: 0 10px 15px rgba(0, 255, 255, 0.1);
+    }
+
+    .nav-list.active {
+        display: flex;
+    }
+
+    .nav-list li {
+        margin: 0;
+        text-align: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-list a {
+        display: block;
+        padding: 0.5rem;
+    }
+
+    .nav-list a::after {
+        /* Remove underline from full width links in mobile */
+        display: none;
+    }
+
+    .hamburger {
+        display: block; /* Show hamburger on mobile */
+    }
+
+    /* General Adjustments */
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    .image-placeholder-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Journal/Market Thoughts Page Specific Styles --- */
+.article-list article {
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--color-subtle);
+    padding-bottom: 2rem;
+}
+
+.article-list article:last-child {
+    border-bottom: none;
+}
+
+.article-list h3 a {
+    color: var(--color-text);
+    font-size: 1.8rem;
+}
+
+.article-list h3 a:hover {
+    color: var(--color-accent);
+}
